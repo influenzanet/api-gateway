@@ -1,10 +1,11 @@
 # Changelog
 
-## [Unreleased]
+## v1.6.0 - 2026-11-30
 
 ### Added
 
 - Survey response exports (CSV wide/long, flat JSON) accept `stream=true` to stream the download. A failure after the download started aborts the connection.
+- Updated go
 
 ## [v1.5.0] - 2024-02-12
 
