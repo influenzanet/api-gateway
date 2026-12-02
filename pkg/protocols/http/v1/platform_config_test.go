@@ -56,8 +56,8 @@ func TestPlatformConfigAnswersTheBackendDecision(t *testing.T) {
 		if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
 			t.Fatalf("invalid JSON %q: %v", rec.Body, err)
 		}
-		if len(body) != 1 || body["whatsAppEnabled"] != enabled {
-			t.Errorf("body = %s, want {\"whatsAppEnabled\":%v}", rec.Body, enabled)
+		if len(body) != 2 || body["whatsAppEnabled"] != enabled {
+			t.Errorf("body = %s, want {\"whatsAppEnabled\":%v,\"allowedPhoneCountryCodes\":[]}", rec.Body, enabled)
 		}
 		if got := rec.Header().Get("Cache-Control"); got != "public, max-age=60" {
 			t.Errorf("Cache-Control = %q, want a short public cache", got)
@@ -65,6 +65,34 @@ func TestPlatformConfigAnswersTheBackendDecision(t *testing.T) {
 		if len(fake.requests) != 1 || fake.requests[0].InstanceId != "italy" {
 			t.Errorf("user-management called with %v, want one call for instance italy", fake.requests)
 		}
+	}
+}
+
+func TestPlatformConfigAnswersTheAllowedPhoneCountryCodes(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		codes []string
+		want  string
+	}{
+		// No list from user-management is every country: written as an empty list, never null.
+		{"every country", nil, `[]`},
+		{"Italy only", []string{"+39"}, `["+39"]`},
+		{"two countries", []string{"+39", "+41"}, `["+39","+41"]`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			fake := &platformConfigFake{resp: &umAPI.PlatformConfig{WhatsappEnabled: true, AllowedPhoneCountryCodes: tc.codes}}
+			rec := getPlatformConfig(fake, "?instance=italy")
+			if rec.Code != http.StatusOK {
+				t.Fatalf("status = %d, want 200: %s", rec.Code, rec.Body)
+			}
+			var body map[string]json.RawMessage
+			if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
+				t.Fatalf("invalid JSON %q: %v", rec.Body, err)
+			}
+			if got := string(body["allowedPhoneCountryCodes"]); got != tc.want {
+				t.Errorf("allowedPhoneCountryCodes = %s, want %s", got, tc.want)
+			}
+		})
 	}
 }
 

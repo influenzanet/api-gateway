@@ -10,9 +10,9 @@ require (
 	github.com/golang/protobuf v1.5.4
 	github.com/h2non/filetype v1.1.3
 	github.com/influenzanet/go-utils v0.2.14
-	github.com/influenzanet/messaging-service v1.8.0-staging.2
-	github.com/influenzanet/study-service v1.7.3
-	github.com/influenzanet/user-management-service v1.2.14-staging.1
+	github.com/influenzanet/messaging-service v1.8.0-staging.8
+	github.com/influenzanet/study-service v1.9.3-staging.2
+	github.com/influenzanet/user-management-service v1.2.14-staging.5
 	google.golang.org/grpc v1.83.2
 	google.golang.org/protobuf v1.36.11
 )
