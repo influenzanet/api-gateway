@@ -87,8 +87,8 @@ github.com/influenzanet/messaging-service v1.8.0-staging.8 h1:KDLQhUa5yUymurPgVy
 github.com/influenzanet/messaging-service v1.8.0-staging.8/go.mod h1:JcfdXsoCYGc61rKKG+N7JELtZfBT0yvjtgbdkQA2yXU=
 github.com/influenzanet/study-service v1.9.3-staging.2 h1:5ickwYfMbICI+0+j8iK1w7KiFQ+cA2NwysVIKyCkCcM=
 github.com/influenzanet/study-service v1.9.3-staging.2/go.mod h1:1ntpZL9eMp5/+iT6uz7iBrRMsDQ3EsNegm/hpdgyMjY=
-github.com/influenzanet/user-management-service v1.2.14-staging.5 h1:QKmSTonRG9dNC+nNKrI1Xno6DSz5o46W6IpTdmOgUk4=
-github.com/influenzanet/user-management-service v1.2.14-staging.5/go.mod h1:E9fqifn5ttGU17gR+PO7SrZNvv7lloG4FwTljPuFn4Y=
+github.com/influenzanet/user-management-service v1.2.14-staging.8 h1:+SljriZT/LKHddF2cdujBotrgEeeNnN3tFHe+eP+VEw=
+github.com/influenzanet/user-management-service v1.2.14-staging.8/go.mod h1:E9fqifn5ttGU17gR+PO7SrZNvv7lloG4FwTljPuFn4Y=
 github.com/jonboulle/clockwork v0.5.0 h1:Hyh9A8u51kptdkR+cqRpT1EebBwTn1oK9YfGYbdFz6I=
 github.com/jonboulle/clockwork v0.5.0/go.mod h1:3mZlmanh0g2NDKO5TWZVJAfofYk64M7XN3SzBPjZF60=
 github.com/json-iterator/go v1.1.12 h1:PV8peI4a0ysnczrg+LtxykD8LfKY9ML6u2jnxaEnrnM=

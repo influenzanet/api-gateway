@@ -12,7 +12,7 @@ require (
 	github.com/influenzanet/go-utils v0.2.14
 	github.com/influenzanet/messaging-service v1.8.0-staging.8
 	github.com/influenzanet/study-service v1.9.3-staging.2
-	github.com/influenzanet/user-management-service v1.2.14-staging.5
+	github.com/influenzanet/user-management-service v1.2.14-staging.8
 	google.golang.org/grpc v1.83.2
 	google.golang.org/protobuf v1.36.11
 )

@@ -56,8 +56,12 @@ func TestPlatformConfigAnswersTheBackendDecision(t *testing.T) {
 		if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
 			t.Fatalf("invalid JSON %q: %v", rec.Body, err)
 		}
-		if len(body) != 2 || body["whatsAppEnabled"] != enabled {
-			t.Errorf("body = %s, want {\"whatsAppEnabled\":%v,\"allowedPhoneCountryCodes\":[]}", rec.Body, enabled)
+		if len(body) != 3 || body["whatsAppEnabled"] != enabled {
+			t.Errorf("body = %s, want {\"whatsAppEnabled\":%v,\"allowedPhoneCountryCodes\":[],\"mobilePhonesOnly\":false}", rec.Body, enabled)
+		}
+		// false is written out, not omitted, like whatsAppEnabled.
+		if body["mobilePhonesOnly"] != false {
+			t.Errorf("body = %s, want mobilePhonesOnly false", rec.Body)
 		}
 		if got := rec.Header().Get("Cache-Control"); got != "public, max-age=60" {
 			t.Errorf("Cache-Control = %q, want a short public cache", got)
@@ -93,6 +97,23 @@ func TestPlatformConfigAnswersTheAllowedPhoneCountryCodes(t *testing.T) {
 				t.Errorf("allowedPhoneCountryCodes = %s, want %s", got, tc.want)
 			}
 		})
+	}
+}
+
+func TestPlatformConfigAnswersMobilePhonesOnly(t *testing.T) {
+	for _, mobileOnly := range []bool{true, false} {
+		fake := &platformConfigFake{resp: &umAPI.PlatformConfig{WhatsappEnabled: true, MobilePhonesOnly: mobileOnly}}
+		rec := getPlatformConfig(fake, "?instance=italy")
+		if rec.Code != http.StatusOK {
+			t.Fatalf("status = %d, want 200: %s", rec.Code, rec.Body)
+		}
+		var body map[string]interface{}
+		if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
+			t.Fatalf("invalid JSON %q: %v", rec.Body, err)
+		}
+		if body["mobilePhonesOnly"] != mobileOnly {
+			t.Errorf("body = %s, want mobilePhonesOnly %v", rec.Body, mobileOnly)
+		}
 	}
 }
 

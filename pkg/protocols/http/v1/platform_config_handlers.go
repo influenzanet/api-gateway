@@ -25,8 +25,9 @@ const platformConfigCacheControl = "public, max-age=60"
 const platformConfigTimeout = 5 * time.Second
 
 // getPlatformConfigHandl tells the participant site, before anyone logs in, whether WhatsApp is
-// on for an instance (?instance=<id>) and which country codes a phone number may have ("+39";
-// an empty list means every country). The JSON keys are the ones the web core reads.
+// on for an instance (?instance=<id>), which country codes a phone number may have ("+39";
+// an empty list means every country) and whether only mobile numbers are accepted. The JSON keys
+// are the ones the web core reads.
 func (h *HttpEndpoints) getPlatformConfigHandl(c *gin.Context) {
 	instanceID := c.Query("instance")
 	if !platformConfigInstancePattern.MatchString(instanceID) {
@@ -52,5 +53,6 @@ func (h *HttpEndpoints) getPlatformConfigHandl(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{
 		"whatsAppEnabled":          resp.GetWhatsappEnabled(),
 		"allowedPhoneCountryCodes": countryCodes,
+		"mobilePhonesOnly":         resp.GetMobilePhonesOnly(),
 	})
 }
